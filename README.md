@@ -57,7 +57,7 @@ The setting is checked each time a jewel is returned.
 Status:
 
 - The problem was measured in an automated in-game test on a local world, on one unique jewel, without the fix.
-- **The fix has not run in the game yet.** It is checked offline only and is not in regular use yet.
+- **The fix has not been checked in the game yet.** It is part of our players' setup since 2026-12-07 (PoV 7.2.1), but nobody has looked at a returned jewel there so far; it is checked offline only.
 - Offline test program: 26 tests with 133 checks, 0 failed, once against PoV 7.2.1 and once against PoV 7.0.2. It runs PoV's real `Jewels.Give` and `Gem.ApplyTo`, Valheim's `Inventory.AddItem(ItemData)` and PoV Pockets' copy routine. Valheim's `AddItem(name, ...)` and PoV Pockets' storing are stand-ins there; PoV Pockets' real prefix is hooked in to check target, priority and order, but is not executed.
 - Read-only check of the hooked places in PoV, Valheim and PoV Pockets 1.1.0: 68 places, none missing.
 - Only the game can show: PoV Pockets' real auto-store, the clicks through the tree window, the order of the prefixes with a full mod list, joining a server, and whether the fingerprint computes the same under the game's runtime (if it does not, the plugin stays off).
