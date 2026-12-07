@@ -1,3 +1,5 @@
+![PoV Pockets Jewel Fix](https://cdn.hexium.gg/upload/3559/images/ecd0460800cc347e18e1fdc2.png)
+
 # PoV Pockets Jewel Fix
 
 > **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
