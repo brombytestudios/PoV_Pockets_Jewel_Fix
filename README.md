@@ -4,7 +4,7 @@
 
 > **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
 
-> **For Path of Valheiman 7 (7.0.2 to 7.2.1).** PoV 7 is not on Hexium yet, so this package lists no PoV dependency: install Path of Valheiman 7 yourself. With PoV 6.0.16 the plugin switches itself off.
+> **For Path of Valheiman 7 (7.0.2 to 7.3.0).** PoV 7 is not on Hexium yet, so this package lists no PoV dependency: install Path of Valheiman 7 yourself. With PoV 6.0.16 the plugin switches itself off.
 
 Small client fix for **Path of Valheiman 7** together with **PoV Pockets 1.1.0**: a jewel that PoV returns to your bag keeps its rolls and data when PoV Pockets auto-stores it in a pocket.
 
@@ -44,23 +44,23 @@ The setting is checked each time a jewel is returned.
 
 ## Compatibility and status
 
-- Made for Path of Valheiman 7.2.1 and PoV Pockets 1.1.0. The plugin references neither mod: PoV is reached by reflection, PoV Pockets only through Harmony's list of patches.
+- Made for Path of Valheiman 7.2.1 and 7.3.0 and PoV Pockets 1.1.0. The plugin references neither mod: PoV is reached by reflection, PoV Pockets only through Harmony's list of patches.
 - The plugin stays off and writes a log line if
   - PoV or PoV Pockets is not loaded;
   - `Jewels.Give(Player, Gem)`, `Gem.ApplyTo(ItemData)`, `Gem.Kind`, `Gem.Data`, `Kind.Id` or Valheim's `Inventory.AddItem(ItemData)` is missing or has another signature;
   - `Jewels.Give` no longer calls `Inventory.AddItem(name, ...)` first and `Gem.ApplyTo` after it;
   - the body of `Jewels.Give` or `Gem.ApplyTo` is not the one the fix was checked with. The plugin compares a fingerprint of the instructions (opcodes and the names of the methods, fields, types and strings they use);
   - PoV Pockets has no prefix on `Inventory.AddItem(ItemData)`, or its prefix would run before the fix.
-- The stored fingerprints match PoV 7.0.2 and 7.2.1 (the offline tests ran against both) and, in a read-only check of the DLLs, 7.0.3 and 7.1.2. PoV 6.0.16 has a different `Gem.ApplyTo`, so the plugin stays off there. After a PoV update that changes one of the two methods it stays off until this plugin is updated.
+- The stored fingerprints match PoV 7.0.2 and 7.2.1 (the offline tests ran against both) and, in a read-only check of the DLLs, 7.0.3, 7.1.2 and 7.3.0; under 7.3.0 the plugin also reports itself active in the game. PoV 6.0.16 has a different `Gem.ApplyTo`, so the plugin stays off there. After a PoV update that changes one of the two methods it stays off until this plugin is updated.
 - If PoV or PoV Pockets fixes the order itself, this plugin is no longer needed.
 
 Status:
 
 - The problem was measured in an automated in-game test on a local world, on one unique jewel, without the fix.
-- **The fix has not been checked in the game yet.** It is part of our players' setup since 2026-12-07 (PoV 7.2.1), but nobody has looked at a returned jewel there so far; it is checked offline only.
+- **Checked in the game with an automated run, not by hand.** A scripted test client in a local world takes a unique jewel out of its socket with PoV Pockets' auto-store switched on; with the fix the jewel arrives with its rolls and data unchanged. That run passed on 2026-12-07 under PoV 7.2.1 and again under PoV 7.3.0, where the log also shows the plugin as active. It covers one jewel on one path (PoV's take-out). The plugin is part of our players' setup since 2026-12-07 (PoV 7.2.1, since that evening 7.3.0); no player has reported on a returned jewel so far.
 - Offline test program: 26 tests with 133 checks, 0 failed, once against PoV 7.2.1 and once against PoV 7.0.2. It runs PoV's real `Jewels.Give` and `Gem.ApplyTo`, Valheim's `Inventory.AddItem(ItemData)` and PoV Pockets' copy routine. Valheim's `AddItem(name, ...)` and PoV Pockets' storing are stand-ins there; PoV Pockets' real prefix is hooked in to check target, priority and order, but is not executed.
 - Read-only check of the hooked places in PoV, Valheim and PoV Pockets 1.1.0: 68 places, none missing.
-- Only the game can show: PoV Pockets' real auto-store, the clicks through the tree window, the order of the prefixes with a full mod list, joining a server, and whether the fingerprint computes the same under the game's runtime (if it does not, the plugin stays off).
+- Not checked in the game: the clicks through the tree window (the run calls PoV's take-out directly), jewels other than that one unique jewel, and a character on a server.
 
 ## Credits
 
